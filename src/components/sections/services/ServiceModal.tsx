@@ -79,7 +79,7 @@ const ServiceModalContent: React.FC<ServiceModalContentProps> = ({ service, onCl
         <div className="relative aspect-[16/9] sm:aspect-[2/1] bg-slate-100">
           <Image
             src={imgSrc}
-            alt={service.title}
+            alt={service.imageAlt || `${service.title} dental care`}
             fill
             sizes="(max-width: 768px) 100vw, 672px"
             className="object-cover"

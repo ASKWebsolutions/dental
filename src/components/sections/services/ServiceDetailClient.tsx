@@ -134,7 +134,7 @@ export const ServiceDetailClient: React.FC<ServiceDetailClientProps> = ({ servic
             <div className="relative w-full h-[320px] sm:h-[380px] rounded-3xl overflow-hidden shadow-card border border-slate-100 bg-slate-100 group">
               <Image
                 src={imgSrc}
-                alt={service.title}
+                alt={service.imageAlt || `${service.title} dental care`}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 500px"

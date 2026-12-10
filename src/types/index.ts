@@ -52,6 +52,7 @@ export interface Service {
   slug: string;
   iconName: string;
   imagePath?: string;
+  imageAlt?: string;
   variant?: 'large-image-card' | 'dark-teal-card' | 'white-card' | 'accent-pink-card';
   ctaLabel?: string;
   bullets?: string[];

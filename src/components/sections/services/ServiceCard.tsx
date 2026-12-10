@@ -2,7 +2,7 @@ import { createElement, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Eye } from 'lucide-react';
+import { ArrowRight, Circle, Eye } from 'lucide-react';
 import { Service } from '@/types';
 import { resolveImageUrl } from '@/lib/media';
 import { getServiceIcon } from '@/lib/serviceIcons';
@@ -23,7 +23,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index = 0, on
     resolveImageUrl(service?.imagePath, defaultFallback)
   );
 
-  const features = (service?.bullets ?? []).filter((b) => typeof b === 'string' && b.trim());
+  const serviceDetails = (service?.bullets ?? []).filter((b) => typeof b === 'string' && b.trim());
   const bookingUrl = `/book-appointment?service=${encodeURIComponent(
     service?.slug || service?.id || ''
   )}`;
@@ -54,7 +54,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index = 0, on
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 shrink-0">
         <Image
           src={imgSrc}
-          alt={title}
+          alt={service.imageAlt || `${title} dental care`}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -73,16 +73,19 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index = 0, on
           {shortDescription}
         </p>
 
-        {features.length > 0 && (
-          <div className="mb-5 flex flex-wrap gap-2">
-            {features.slice(0, 3).map((feature, idx) => (
-              <span
-                key={idx}
-                className="rounded-full bg-bg-alt border border-slate-100 px-3 py-1 text-[11px] font-semibold text-primary"
-              >
-                {feature}
-              </span>
-            ))}
+        {serviceDetails.length > 0 && (
+          <div className="mb-5 rounded-2xl bg-bg-alt/70 px-3.5 py-3">
+            <h4 className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              Treatment details
+            </h4>
+            <ul className="space-y-1.5">
+              {serviceDetails.slice(0, 3).map((detail, idx) => (
+                <li key={idx} className="flex items-start gap-2 text-[11px] font-medium leading-snug text-primary">
+                  <Circle className="mt-1 h-2.5 w-2.5 shrink-0 text-accent" aria-hidden="true" />
+                  <span>{detail}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 

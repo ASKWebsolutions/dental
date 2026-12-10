@@ -1,5 +1,6 @@
 import { Service } from '@/types';
 import prisma from '@/lib/prisma';
+import { applyCuratedServiceDetails } from './serviceDetails';
 
 export const services: Service[] = [
   {
@@ -204,7 +205,7 @@ export async function getServices(): Promise<Service[]> {
     });
 
     if (dbServices.length > 0) {
-      return dbServices.map((service) => ({
+      return dbServices.map((service) => applyCuratedServiceDetails({
         id: service.id,
         title: service.title,
         shortDescription: service.shortDescription,
@@ -222,7 +223,7 @@ export async function getServices(): Promise<Service[]> {
     console.warn('Database fetch failed in getServices, falling back to static data:', error);
   }
 
-  return services;
+  return services.map(applyCuratedServiceDetails);
 }
 
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
@@ -232,7 +233,7 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
     });
 
     if (dbService) {
-      return {
+      return applyCuratedServiceDetails({
         id: dbService.id,
         title: dbService.title,
         shortDescription: dbService.shortDescription,
@@ -244,11 +245,12 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
         ctaLabel: dbService.ctaLabel || undefined,
         bullets: Array.isArray(dbService.bullets) ? dbService.bullets : [],
         featured: dbService.featured,
-      };
+      });
     }
   } catch (error) {
     console.warn(`Database fetch failed for slug ${slug}, falling back to static data:`, error);
   }
 
-  return services.find((s) => s.slug === slug) || null;
+  const service = services.find((s) => s.slug === slug);
+  return service ? applyCuratedServiceDetails(service) : null;
 }

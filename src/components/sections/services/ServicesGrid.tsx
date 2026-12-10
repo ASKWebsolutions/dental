@@ -49,8 +49,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ services, onReset })
               Clinical Excellence & Bespoke Services
             </h2>
             <p className="text-sm sm:text-base text-body-text font-sans leading-relaxed font-normal">
-              Explore our comprehensive range of dental treatments, structured around biometric stability
-              and aesthetic perfection.
+              Learn what each treatment involves, what it may address, and which details your dentist will confirm during an examination.
             </p>
           </div>
         </div>

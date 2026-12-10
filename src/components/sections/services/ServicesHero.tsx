@@ -6,6 +6,7 @@ import { Search, X } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import { ServicesGrid } from './ServicesGrid';
 import { services as staticServices } from '@/data/services';
+import { applyCuratedServiceDetails } from '@/data/serviceDetails';
 import { Service } from '@/types';
 
 interface ServicesHeroProps {
@@ -17,7 +18,9 @@ export const ServicesHero: React.FC<ServicesHeroProps> = ({ initialServices }) =
   const [searchQuery, setSearchQuery] = useState('');
 
   const allServices =
-    initialServices && initialServices.length > 0 ? initialServices : staticServices;
+    initialServices && initialServices.length > 0
+      ? initialServices
+      : staticServices.map(applyCuratedServiceDetails);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
@@ -84,8 +87,8 @@ export const ServicesHero: React.FC<ServicesHeroProps> = ({ initialServices }) =
             transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
             className="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto mb-8 font-sans leading-relaxed"
           >
-            From routine maintenance to complex reconstructive surgery, our boutique clinic offers
-            a full spectrum of restorative and cosmetic services tailored to your unique anatomy.
+            Explore routine, restorative, and cosmetic dental care. Each treatment plan is based on
+            an examination and a discussion of your needs and options.
           </motion.p>
 
           {/* Rounded Search Bar */}
