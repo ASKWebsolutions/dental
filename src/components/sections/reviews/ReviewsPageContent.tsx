@@ -3,10 +3,10 @@
 import React, { useState } from 'react';
 import ReviewsHero from './ReviewsHero';
 import StatsBar from './StatsBar';
-import SpotlightTestimonial from './SpotlightTestimonial';
 import StoriesGrid from './StoriesGrid';
 import BottomCTA from './BottomCTA';
 import TrustLogos from './TrustLogos';
+import VideoStories from '@/components/shared/VideoStories';
 import ReviewSubmitModal from './ReviewSubmitModal';
 import { Review, SiteStat } from '@/types/reviews';
 import ScrollReveal from '@/components/ui/ScrollReveal';
@@ -29,7 +29,7 @@ export const ReviewsPageContent: React.FC<ReviewsPageContentProps> = ({ initialR
         <StatsBar stats={stats} />
       </ScrollReveal>
       <ScrollReveal>
-        <SpotlightTestimonial />
+        <VideoStories variant="reviews" />
       </ScrollReveal>
       <ScrollReveal>
         <StoriesGrid initialReviews={initialReviews} />

@@ -87,7 +87,7 @@ export default async function RootLayout({
 `;
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${serif.variable} h-full scroll-smooth`}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${sans.variable} ${serif.variable} h-full scroll-smooth`}>
       <body suppressHydrationWarning className="min-h-full flex flex-col antialiased text-foreground bg-bg font-sans">
         <script dangerouslySetInnerHTML={{ __html: stripExtensionAttributes }} />
         <HeaderFooterWrapper settings={settings}>{children}</HeaderFooterWrapper>

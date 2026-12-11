@@ -3,6 +3,7 @@ import React from 'react';
 import GalleryHero from '@/components/sections/gallery/GalleryHero';
 import GalleryGrid from '@/components/sections/gallery/GalleryGrid';
 import GalleryCTA from '@/components/sections/gallery/GalleryCTA';
+import VideoStories from '@/components/shared/VideoStories';
 import { getGalleryItems } from '@/lib/gallery';
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default async function GalleryPage() {
   return (
     <>
       <GalleryHero />
+      <VideoStories variant="gallery" />
       <GalleryGrid initialItems={items} />
       <GalleryCTA />
     </>

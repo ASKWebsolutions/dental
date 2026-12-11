@@ -22,11 +22,11 @@ const FILTERS: FilterOption[] = [
 ];
 
 const avatarPalette = [
-  'bg-primary',
-  'bg-accent',
-  'bg-amber-500',
-  'bg-emerald-600',
-  'bg-slate-600',
+  'bg-emerald-900',
+  'bg-emerald-800',
+  'bg-teal-800',
+  'bg-emerald-700',
+  'bg-teal-700',
 ];
 
 export const StoriesGrid: React.FC<StoriesGridProps> = ({ initialReviews }) => {
@@ -93,7 +93,7 @@ export const StoriesGrid: React.FC<StoriesGridProps> = ({ initialReviews }) => {
       <Star
         key={i}
         className={`w-3.5 h-3.5 ${
-          i < rating ? 'text-[#FFB020] fill-[#FFB020]' : 'text-slate-200'
+          i < rating ? 'text-amber-500 fill-amber-500' : 'text-slate-200'
         }`}
       />
     ));
@@ -169,18 +169,18 @@ export const StoriesGrid: React.FC<StoriesGridProps> = ({ initialReviews }) => {
                 key={rev.id}
                 variants={cardVariants}
                 layout
-                className="group relative bg-white rounded-3xl p-6 md:p-7 shadow-card border border-slate-100/70 flex flex-col justify-between text-left hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 h-full overflow-hidden"
+                className="group relative bg-[#fffefa] rounded-3xl p-6 md:p-7 shadow-card border border-emerald-900/10 flex flex-col justify-between text-left hover:-translate-y-1 hover:shadow-xl transition-all duration-300 h-full overflow-hidden"
               >
                 {/* Hover top accent */}
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 left-6 right-6 h-1 bg-gradient-to-r from-primary via-primary-soft to-transparent rounded-b-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute top-0 left-6 right-6 h-1 bg-gradient-to-r from-emerald-900 via-amber-400 to-transparent rounded-b-full opacity-80 group-hover:opacity-100 transition-opacity duration-300"
                 />
 
                 {/* Quote watermark */}
                 <Quote
                   aria-hidden="true"
-                  className="absolute top-14 right-5 w-12 h-12 text-primary/[0.06] rotate-180 pointer-events-none"
+                  className="absolute top-14 right-5 w-12 h-12 text-emerald-900/[0.06] rotate-180 pointer-events-none"
                 />
 
                 <div className="relative z-10 flex flex-col gap-3.5">
@@ -189,7 +189,7 @@ export const StoriesGrid: React.FC<StoriesGridProps> = ({ initialReviews }) => {
                     <div className="flex gap-1">{renderStars(rev.rating)}</div>
                     {rev.isVerifiedPatient && (
                       <span className="flex items-center gap-1 text-[9px] font-bold text-emerald-700 uppercase tracking-wider bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full">
-                        <ShieldCheck className="w-3 h-3" /> Verified
+                        <ShieldCheck className="w-3 h-3" /> Verified patient
                       </span>
                     )}
                   </div>
@@ -217,9 +217,11 @@ export const StoriesGrid: React.FC<StoriesGridProps> = ({ initialReviews }) => {
                     >
                       {rev.patientName.charAt(0).toUpperCase()}
                     </div>
-                    <span className="font-bold text-dark text-sm leading-tight">
-                      {rev.patientName}
-                    </span>
+                    <div className="min-w-0">
+                      <span className="block truncate font-bold text-dark text-sm leading-tight">
+                        {rev.patientName}
+                      </span>
+                    </div>
                   </div>
 
                   {(rev.treatmentType || rev.category) && (
