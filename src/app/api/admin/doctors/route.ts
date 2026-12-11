@@ -7,7 +7,7 @@ const doctorSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   title: z.string().min(1, 'Title is required'),
   bio: z.string().min(1, 'Bio is required'),
-  imagePath: z.string().min(1, 'Image path is required'),
+  imagePath: z.string().optional(),
   quote: z.string().optional(),
   experience: z.string().optional(),
   specialties: z.array(z.string()).optional(),
@@ -26,6 +26,7 @@ export async function GET() {
 
   try {
     const doctors = await prisma.doctor.findMany({
+      where: { isAvailable: true },
       orderBy: { displayOrder: 'asc' },
     });
     return NextResponse.json(doctors);
@@ -60,7 +61,7 @@ export async function POST(request: Request) {
         bio: data.bio,
         quote: data.quote || null,
         experience: data.experience || null,
-        imagePath: data.imagePath,
+        imagePath: data.imagePath ?? '',
         specialties,
         education,
         displayOrder: data.displayOrder ?? 0,

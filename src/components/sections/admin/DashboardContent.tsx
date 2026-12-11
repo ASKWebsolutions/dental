@@ -98,7 +98,7 @@ export default function DashboardContent({ username: _username, initialServices 
     if (activeTab === 'services') {
       setFormFields({ title: '', shortDescription: '', description: '', slug: '', iconName: 'Sparkles', imagePath: '', bullets: [''], featured: false });
     } else if (activeTab === 'doctors') {
-      setFormFields({ name: 'Dr. ', role: 'core-team', title: '', bio: '', quote: '', experience: '', imagePath: '/images/home/doctor-elena.png', specialties: [''], education: [''], featured: false, isFounder: false, isAvailable: true });
+      setFormFields({ name: 'Dr. ', role: 'core-team', title: '', bio: '', quote: '', experience: '', imagePath: '', specialties: [''], education: [''], featured: false, isFounder: false, isAvailable: true });
     }
     setIsFormOpen(true);
   };

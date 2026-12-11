@@ -74,13 +74,19 @@ export const Visionaries: React.FC = () => {
             >
               {/* Doctor Photo Card with In-Card Text Overlay */}
               <div className="relative rounded-3xl overflow-hidden aspect-[3/4] shadow-md group cursor-pointer">
-                <Image
-                  src={resolveImageUrl(doc.imagePath, '/images/home/doctor-elena.png')}
-                  alt={doc.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 400px"
-                  className="object-cover group-hover:scale-102 transition-transform duration-500"
-                />
+                {doc.imagePath?.trim() ? (
+                  <Image
+                    src={resolveImageUrl(doc.imagePath)}
+                    alt={doc.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="object-cover group-hover:scale-102 transition-transform duration-500"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-emerald-100 via-teal-50 to-amber-50 text-5xl font-serif font-bold text-emerald-900/35">
+                    {doc.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join('')}
+                  </div>
+                )}
 
                 {/* Bottom Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />

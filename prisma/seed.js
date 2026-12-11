@@ -215,86 +215,76 @@ async function main() {
   // 3. Seed Doctors
   const doctorsData = [
     {
-      id: 'doc-elena-sterling',
-      name: 'Dr. Elena Sterling',
-      title: 'Lead Cosmetic Surgeon',
-      bio: 'Specializing in full-mouth rehabilitation and smile design with over 25 years of experience.',
-      imagePath: '/images/home/doctor-elena.png',
+      name: 'Dr Ahsan Ali Chaudhary',
+      title: 'Director',
+      bio: 'Director with 20 years of experience.',
+      experience: '20 years of experience',
+      imagePath: '/images/team/dr-ahsan-chaudhary.jpeg',
+      specialties: [],
+      education: [],
       displayOrder: 1,
     },
     {
-      id: 'doc-marcus-vance',
-      name: 'Dr. Marcus Vance',
-      title: 'Chief Implantologist',
-      bio: 'A pioneer in robotic-assisted dental implants and bone grafting procedures.',
-      imagePath: '/images/home/doctor-marcus.png',
+      name: 'Dr Zahra Ahsan',
+      title: 'Certified Implantologist',
+      bio: 'Certified Implantologist with 13 years of experience.',
+      experience: '13 years of experience',
+      imagePath: '',
+      specialties: [],
+      education: [],
       displayOrder: 2,
     },
     {
-      id: 'doc-sarah-chen',
-      name: 'Dr. Sarah Chen',
-      title: 'Orthodontic Specialist',
-      bio: 'Expert in invisible alignment systems and adult aesthetic orthodontics.',
-      imagePath: '/images/home/doctor-sarah.png',
+      name: 'Dr Ayesha Aziz',
+      title: 'Certified General Dentist',
+      bio: 'Certified General Dentist with 8 years of experience.',
+      experience: '8 years of experience',
+      imagePath: '',
+      specialties: [],
+      education: [],
       displayOrder: 3,
     },
     {
-      id: 'doc-mark-wright',
-      name: 'Dr. Mark Wright',
-      title: 'Implantology Specialist',
-      bio: 'Expert in reconstructive surgery and complex implant positioning utilizing advanced 3D diagnostic guides.',
-      imagePath: '/images/home/doctor-marcus.png',
+      name: 'Dr Novaira Waseem (Visiting)',
+      title: 'Certified Orthodontist',
+      bio: 'Certified Orthodontist.',
+      imagePath: '',
+      specialties: [],
+      education: [],
       displayOrder: 4,
     },
     {
-      id: 'doc-jane-cooper',
-      name: 'Dr. Jane Cooper',
-      title: 'Lead Cosmetic Surgeon',
-      bio: 'Renowned cosmetic surgeon specializing in porcelain veneers, bonding, and full-smile designs.',
-      imagePath: '/images/home/doctor-elena.png',
+      name: 'Dr Younis Baloch (Visiting)',
+      title: 'Implantologist',
+      bio: 'Implantologist with over 20 years of experience.',
+      experience: 'Over 20 years of experience',
+      imagePath: '',
+      specialties: [],
+      education: [],
       displayOrder: 5,
-    },
-    {
-      id: 'doc-emily-wilson',
-      name: 'Dr. Emily Wilson',
-      title: 'Orthodontic Specialist',
-      bio: 'Leader in digital orthodontic alignments, Invisalign protocols, and biomechanical optimization.',
-      imagePath: '/images/home/doctor-sarah.png',
-      displayOrder: 6,
-    },
-    {
-      id: 'doc-theresa-webb',
-      name: 'Dr. Theresa Webb',
-      title: 'Periodontist',
-      bio: 'Specializing in soft tissue grafts, bone regeneration, and the treatment of periodontal diseases.',
-      imagePath: '/images/home/doctor-marcus.png',
-      displayOrder: 7,
-    },
-    {
-      id: 'doc-brooklyn-simmons',
-      name: 'Dr. Brooklyn Simmons',
-      title: 'Oral Surgeon',
-      bio: 'Performing wisdom teeth extractions, maxillofacial procedures, and emergency trauma operations.',
-      imagePath: '/images/home/doctor-elena.png',
-      displayOrder: 8,
-    },
-    {
-      id: 'doc-adelaida-smith',
-      name: 'Dr. Adelaida Smith',
-      title: 'Endodontist',
-      bio: 'Specialist in microscopic root canal therapies, pulpal diagnostics, and biological tooth preservation.',
-      imagePath: '/images/home/doctor-sarah.png',
-      displayOrder: 9,
     },
   ];
 
   for (const doc of doctorsData) {
-    await prisma.doctor.upsert({
-      where: { id: doc.id },
-      update: doc,
-      create: doc,
+    const currentDoctor = await prisma.doctor.findFirst({
+      where: { displayOrder: doc.displayOrder },
     });
+
+    if (currentDoctor) {
+      await prisma.doctor.update({
+        where: { id: currentDoctor.id },
+        data: { ...doc, isAvailable: true, featured: false, isFounder: false },
+      });
+    } else {
+      await prisma.doctor.create({
+        data: { ...doc, isAvailable: true, featured: false, isFounder: false },
+      });
+    }
   }
+  await prisma.doctor.updateMany({
+    where: { displayOrder: { gt: doctorsData.length } },
+    data: { isAvailable: false },
+  });
   console.log('Doctors seeded.');
 
   // 4. Seed Reviews

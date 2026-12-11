@@ -5,6 +5,8 @@ import TeamFAQ from '@/components/sections/team/TeamFAQ';
 import BeginTransformation from '@/components/sections/team/BeginTransformation';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Our Team',
   description:
